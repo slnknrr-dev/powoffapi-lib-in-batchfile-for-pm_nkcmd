@@ -6,10 +6,10 @@
 | name | powoff |
 | version | 0.1.0 |
 | category | power |
-| builds | js |
+| builds | js ps |
 | abi | 1 |
 
-Shuts down, reboots, logs off, locks, sleeps and hibernates the computer with one word each, and reports the battery charge. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Build: JScript.
+Shuts down, reboots, logs off, locks, sleeps and hibernates the computer with one word each, and reports the battery charge. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Builds: JScript, PowerShell. nkcmd runs the build with more features first (`nkcmd pm ls` shows them); a command that build lacks goes to the other one, and `NKCMD_HOST=js` or `NKCMD_HOST=ps` puts that build first.
 
 ## Install
 
@@ -37,7 +37,7 @@ if %errorlevel% lss 20 if %errorlevel% geq 0 echo the battery is low
 
 The commands are `shutdown.exe` and `rundll32.exe` (`LockWorkStation`, `SetSuspendState`). `sleep` hibernates instead when hibernation is on: that is how `SetSuspendState` works. `cancel` with nothing pending reports `FAIL CANCEL NOTHING_SCHEDULED`.
 
-From another batch file, call it with `call nkcmd powoff ...`. `for /f` reads the output but loses the errorlevel; read the errorlevel from a direct `call`. An errorlevel below zero is an error of nkcmd or of the call: -1 bad arguments, -5 not supported by this build or this Windows.
+From another batch file, call it with `call nkcmd powoff ...`. `for /f` reads the output but loses the errorlevel; read the errorlevel from a direct `call`. An errorlevel below zero is an error of nkcmd or of the call: -1 bad arguments, -5 not supported by this Windows.
 
 ## Build and test
 

@@ -1,4 +1,5 @@
 @if (@X)==(@Y) @end /* powoff: shutdown, reboot, sleep, lock, battery. nkcmd package, JScript build, ABI 1..1
+@rem nkcmd-features: shutdown reboot logoff lock sleep hibernate cancel battery
 @if not defined NKCMD_VER (@echo powoff - part of nkcmd. Install it with: nkcmd pm add powoff>&2&@echo.>&2&@"%WinDir%\System32\cscript.exe" //nologo //E:JScript "%~f0" powoff --help 1>&2&@"%WinDir%\System32\cmd.exe" /D /C exit /b -1&@goto :eof)
 @set /a ".powoff.bad=((NKCMD_VER-1)|(1-NKCMD_VER))>>31"
 @if not "%.powoff.bad%" == "0" (@set ".powoff.bad="&@echo powoff: needs nkcmd ABI 1, this nkcmd has ABI %NKCMD_VER%>&2&@"%WinDir%\System32\cmd.exe" /D /C exit /b -5&@goto :eof)
